@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Nitipong Praphaphankul. MIT License (see LICENSE).
+# Part of QUBO-carbon-factors-reciprocal-frames: https://github.com/cnnitipong/QUBO-carbon-factors-reciprocal-frames
 """
 sections.py -- Circular Hollow Section (CHS) catalog, per EN 10210 hot-finished
 structural hollow sections (nominal outside diameter D x wall thickness t).

@@ -1,22 +1,8 @@
-"""
-qubo.py -- QUBO construction utilities + solvers (simulated-annealing QA
-emulator, exact brute force for small instances) + classical baselines
-(genetic algorithm, random search) operating on the same discrete design
-representation for fair equal-FE-evaluation comparisons, + a lightweight
-NSGA-II baseline for the multi-objective case study.
-
-QUBO convention: binary vector x in {0,1}^N, energy E(x) = x^T Q x with Q
-a *symmetric* NxN matrix (off-diagonal weight for pair (i,j) is split as
-Q[i,j]=Q[j,i]=coef/2, so that the pair contributes exactly `coef` to the
-polynomial once x_i^2 -> x_i is used for binary variables).
-"""
+# Copyright (c) 2026 Nitipong Praphaphankul. MIT License (see LICENSE).
+"""Reference implementation of the binary problem and of the search methods: QUBO builder, simulated annealing, NSGA-II, Pareto front."""
 import numpy as np
-import time
 
 
-# --------------------------------------------------------------------------
-# QUBO builder
-# --------------------------------------------------------------------------
 class QUBOBuilder:
     def __init__(self, n):
         self.n = n
@@ -55,25 +41,6 @@ class QUBOBuilder:
         return float(x @ self.Q @ x)
 
 
-def onehot_decode(x, n_groups, n_cats):
-    """x: binary vector length n_groups*n_cats (block layout group-major).
-    Returns integer array (n_groups,) of argmax category per group."""
-    X = np.asarray(x).reshape(n_groups, n_cats)
-    return X.argmax(axis=1)
-
-
-def onehot_encode(idx_vec, n_cats):
-    n_groups = len(idx_vec)
-    x = np.zeros(n_groups * n_cats)
-    for k, c in enumerate(idx_vec):
-        x[k * n_cats + c] = 1.0
-    return x
-
-
-# --------------------------------------------------------------------------
-# Simulated-annealing QUBO solver (QA emulator) -- vectorized multi-read
-# single-flip Metropolis with a geometric temperature schedule.
-# --------------------------------------------------------------------------
 def sa_solve(Q, n_reads=100, n_sweeps=200, T0=None, Tf=1e-3, seed=0,
              init=None):
     n = Q.shape[0]
@@ -112,87 +79,6 @@ def sa_solve(Q, n_reads=100, n_sweeps=200, T0=None, Tf=1e-3, seed=0,
                 best_energy=float(energies[best_idx]))
 
 
-def brute_force_solve(Q, max_bits=20):
-    n = Q.shape[0]
-    assert n <= max_bits, f"brute_force_solve: n={n} exceeds max_bits={max_bits}"
-    N = 1 << n
-    bits = ((np.arange(N)[:, None] >> np.arange(n)[None, :]) & 1).astype(float)
-    energies = np.einsum('ri,ij,rj->r', bits, Q, bits)
-    best_idx = int(np.argmin(energies))
-    return dict(X=bits, energies=energies, best_x=bits[best_idx].copy(),
-                best_energy=float(energies[best_idx]))
-
-
-# --------------------------------------------------------------------------
-# Generic discrete baselines: integer-category-vector representation,
-# same evaluation budget accounting as the QUBO/SA workflow so comparisons
-# are apples-to-apples (equal number of objective/FE evaluations).
-# --------------------------------------------------------------------------
-def random_search(objective_fn, cat_counts, n_evals, seed=0):
-    rng = np.random.default_rng(seed)
-    dims = len(cat_counts)
-    best_x, best_f = None, np.inf
-    history = []
-    for e in range(n_evals):
-        x = [rng.integers(0, c) for c in cat_counts]
-        f = objective_fn(x)
-        if f < best_f:
-            best_f, best_x = f, list(x)
-        history.append(best_f)
-    return dict(best_x=best_x, best_f=best_f, history=np.array(history))
-
-
-def genetic_algorithm(objective_fn, cat_counts, n_evals, pop_size=40,
-                       seed=0, mutation_rate=0.15, elite_frac=0.1):
-    rng = np.random.default_rng(seed)
-    dims = len(cat_counts)
-    n_generations = max(int(np.ceil(n_evals / pop_size)), 1)
-
-    def rand_ind():
-        return [int(rng.integers(0, c)) for c in cat_counts]
-
-    pop = [rand_ind() for _ in range(pop_size)]
-    fitness = [objective_fn(ind) for ind in pop]
-    n_calls = pop_size
-    best_idx = int(np.argmin(fitness))
-    best_x, best_f = list(pop[best_idx]), fitness[best_idx]
-    history = [best_f] * pop_size
-    n_elite = max(1, int(elite_frac * pop_size))
-
-    while n_calls < n_evals:
-        order = np.argsort(fitness)
-        elites = [pop[i] for i in order[:n_elite]]
-        new_pop = [list(e) for e in elites]
-        while len(new_pop) < pop_size:
-            i1, i2 = rng.integers(0, pop_size, size=2)
-            p1 = pop[i1] if fitness[i1] < fitness[i2] else pop[i2]
-            i3, i4 = rng.integers(0, pop_size, size=2)
-            p2 = pop[i3] if fitness[i3] < fitness[i4] else pop[i4]
-            child = [p1[d] if rng.random() < 0.5 else p2[d] for d in range(dims)]
-            for d in range(dims):
-                if rng.random() < mutation_rate:
-                    child[d] = int(rng.integers(0, cat_counts[d]))
-            new_pop.append(child)
-        pop = new_pop[:pop_size]
-        fitness = []
-        for ind in pop:
-            if n_calls >= n_evals:
-                fitness.append(np.inf)
-                continue
-            f = objective_fn(ind)
-            fitness.append(f)
-            n_calls += 1
-            if f < best_f:
-                best_f, best_x = f, list(ind)
-            history.append(best_f)
-    history = np.array(history[:n_evals])
-    return dict(best_x=best_x, best_f=best_f, history=history)
-
-
-# --------------------------------------------------------------------------
-# Lightweight NSGA-II-style multi-objective baseline (binary tournament +
-# fast non-dominated sort + crowding distance), for CS5 Pareto comparison.
-# --------------------------------------------------------------------------
 def _dominates(a, b):
     return np.all(a <= b) and np.any(a < b)
 
@@ -317,32 +203,3 @@ def pareto_front(F):
                 is_pareto[i] = False
                 break
     return is_pareto
-
-
-def hypervolume_2d(F, ref):
-    """Exact 2D hypervolume (minimization) w.r.t. reference point `ref`."""
-    mask = pareto_front(F)
-    pts = F[mask]
-    pts = pts[np.argsort(pts[:, 0])]
-    hv = 0.0
-    prev_y = ref[1]
-    for x, y in pts:
-        if x >= ref[0] or y >= ref[1]:
-            continue
-        hv += (ref[0] - x) * (prev_y - y)
-        prev_y = y
-    return hv
-
-
-if __name__ == "__main__":
-    # quick self-check: SA-QUBO should find the true minimum of a small
-    # random QUBO validated against brute force.
-    rng = np.random.default_rng(0)
-    n = 12
-    A = rng.normal(size=(n, n))
-    Q = (A + A.T) / 2
-    bf = brute_force_solve(Q)
-    sa = sa_solve(Q, n_reads=50, n_sweeps=150, seed=1)
-    print("brute force min:", bf['best_energy'])
-    print("SA best:", sa['best_energy'])
-    print("match:", abs(bf['best_energy'] - sa['best_energy']) < 1e-6)

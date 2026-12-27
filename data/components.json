@@ -1,0 +1,520 @@
+{
+ "sq2": [
+  {
+   "group": 1,
+   "design": "GL 160x320",
+   "design_eaf": "GL 140x280",
+   "supported": false,
+   "axial": 0.014614540522259776,
+   "bending": 0.6982239022741555,
+   "shear": 0.32044405523238784,
+   "torsion": 0.07996449795319052
+  },
+  {
+   "group": 2,
+   "design": "GL 160x320",
+   "design_eaf": "GL 140x280",
+   "supported": false,
+   "axial": 0.014614540522279208,
+   "bending": 0.6982239022738119,
+   "shear": 0.32044405523217767,
+   "torsion": 0.07996449795354542
+  },
+  {
+   "group": 3,
+   "design": "GL 120x240",
+   "design_eaf": "GL 120x240",
+   "supported": true,
+   "axial": 0.023121775654011936,
+   "bending": 0.8255894250204419,
+   "shear": 0.27573604107879046,
+   "torsion": 0.114352446436273
+  },
+  {
+   "group": 4,
+   "design": "GL 120x240",
+   "design_eaf": "GL 120x240",
+   "supported": true,
+   "axial": 0.023121775654006107,
+   "bending": 0.8255894250193763,
+   "shear": 0.27573604107852684,
+   "torsion": 0.11435244643620618
+  },
+  {
+   "group": 5,
+   "design": "GL 140x280",
+   "design_eaf": "CHS 168.3x6.5",
+   "supported": true,
+   "axial": 0.01170204795711785,
+   "bending": 0.7594702231030732,
+   "shear": 0.2956705497132392,
+   "torsion": 0.2622843749086426
+  },
+  {
+   "group": 6,
+   "design": "GL 140x280",
+   "design_eaf": "CHS 168.3x6.5",
+   "supported": true,
+   "axial": 0.011702047957105709,
+   "bending": 0.759470223102528,
+   "shear": 0.29567054971292434,
+   "torsion": 0.26228437490882334
+  }
+ ],
+ "sq5": [
+  {
+   "group": 1,
+   "design": "GL 200x400",
+   "design_eaf": "GL 180x360",
+   "supported": false,
+   "axial": 0.016916682578902754,
+   "bending": 0.347833718396432,
+   "shear": 0.4163667653198311,
+   "torsion": 0.15594388630973677
+  },
+  {
+   "group": 2,
+   "design": "GL 160x320",
+   "design_eaf": "GL 140x280",
+   "supported": false,
+   "axial": 0.022888746049376293,
+   "bending": 0.46235065578421597,
+   "shear": 0.4892880806892357,
+   "torsion": 0.1856908877050491
+  },
+  {
+   "group": 3,
+   "design": "GL 160x320",
+   "design_eaf": "GL 160x320",
+   "supported": false,
+   "axial": 0.02282225569497246,
+   "bending": 0.5005356511245651,
+   "shear": 0.5365278205971408,
+   "torsion": 0.224231601097814
+  },
+  {
+   "group": 4,
+   "design": "GL 160x320",
+   "design_eaf": "GL 140x280",
+   "supported": false,
+   "axial": 0.02231441069098994,
+   "bending": 0.5889873661799193,
+   "shear": 0.47075031894122005,
+   "torsion": 0.3083717850605277
+  },
+  {
+   "group": 5,
+   "design": "GL 140x280",
+   "design_eaf": "GL 120x240",
+   "supported": false,
+   "axial": 0.024274936597109328,
+   "bending": 0.6179840678961369,
+   "shear": 0.472155846129348,
+   "torsion": 0.2234874553329592
+  },
+  {
+   "group": 6,
+   "design": "GL 140x280",
+   "design_eaf": "GL 120x240",
+   "supported": false,
+   "axial": 0.024475375182052762,
+   "bending": 0.6566825977689825,
+   "shear": 0.5088137830980343,
+   "torsion": 0.45127000897677194
+  },
+  {
+   "group": 7,
+   "design": "GL 120x240",
+   "design_eaf": "GL 100x200",
+   "supported": false,
+   "axial": 0.019100255482317176,
+   "bending": 0.647152697585051,
+   "shear": 0.49125240483135546,
+   "torsion": 0.39076469463104746
+  },
+  {
+   "group": 8,
+   "design": "GL 120x240",
+   "design_eaf": "GL 100x200",
+   "supported": false,
+   "axial": 0.023823169617005983,
+   "bending": 0.6047435055726711,
+   "shear": 0.42452037041063323,
+   "torsion": 0.4706932902000095
+  },
+  {
+   "group": 9,
+   "design": "GL 100x200",
+   "design_eaf": "CHS 168.3x6.5",
+   "supported": true,
+   "axial": 0.039925974751561545,
+   "bending": 0.799100726898682,
+   "shear": 0.335073675794738,
+   "torsion": 0.2674505313203486
+  },
+  {
+   "group": 10,
+   "design": "GL 100x200",
+   "design_eaf": "GL 80x160",
+   "supported": true,
+   "axial": 0.03258159357879609,
+   "bending": 0.6110700228174925,
+   "shear": 0.26940775730803795,
+   "torsion": 0.19026434406464404
+  },
+  {
+   "group": 11,
+   "design": "GL 120x240",
+   "design_eaf": "CHS 168.3x6.5",
+   "supported": true,
+   "axial": 0.023642462202437462,
+   "bending": 0.5322175838244854,
+   "shear": 0.2175358557353844,
+   "torsion": 0.38458378859959635
+  },
+  {
+   "group": 12,
+   "design": "GL 80x160",
+   "design_eaf": "GL 100x200",
+   "supported": false,
+   "axial": 0.04458976387000931,
+   "bending": 0.890661574399981,
+   "shear": 0.5580536398655158,
+   "torsion": 0.3275976890097335
+  },
+  {
+   "group": 13,
+   "design": "GL 120x240",
+   "design_eaf": "GL 80x160",
+   "supported": false,
+   "axial": 0.01096164854218412,
+   "bending": 0.5358229694298029,
+   "shear": 0.4006279568474898,
+   "torsion": 0.2926879694574886
+  },
+  {
+   "group": 14,
+   "design": "GL 80x160",
+   "design_eaf": "CHS 114.3x5.0",
+   "supported": true,
+   "axial": 0.03627278189469544,
+   "bending": 0.38393002552484234,
+   "shear": 0.1523574157776856,
+   "torsion": 0.14575067925056978
+  },
+  {
+   "group": 15,
+   "design": "GL 80x160",
+   "design_eaf": "CHS 168.3x6.5",
+   "supported": true,
+   "axial": 0.015447127354457583,
+   "bending": 0.7747905333817074,
+   "shear": 0.2749769434556753,
+   "torsion": 0.4542208722402015
+  }
+ ],
+ "hex": [
+  {
+   "group": 1,
+   "design": "GL 180x360",
+   "design_eaf": "GL 180x360",
+   "supported": false,
+   "axial": 0.029456629844219262,
+   "bending": 0.49248429243146363,
+   "shear": 0.46568741228456806,
+   "torsion": 0.03231657260000228
+  },
+  {
+   "group": 2,
+   "design": "GL 180x360",
+   "design_eaf": "GL 160x320",
+   "supported": false,
+   "axial": 0.028819060591501338,
+   "bending": 0.4868305487355827,
+   "shear": 0.4396792825850053,
+   "torsion": 0.03349092020039575
+  },
+  {
+   "group": 3,
+   "design": "GL 160x320",
+   "design_eaf": "GL 140x280",
+   "supported": false,
+   "axial": 0.03617279904202901,
+   "bending": 0.5497704335755221,
+   "shear": 0.4381027003152542,
+   "torsion": 0.05347341007603593
+  },
+  {
+   "group": 4,
+   "design": "GL 160x320",
+   "design_eaf": "GL 140x280",
+   "supported": false,
+   "axial": 0.03451654331151478,
+   "bending": 0.5683076461841672,
+   "shear": 0.46969257650344404,
+   "torsion": 0.04439715836828191
+  },
+  {
+   "group": 5,
+   "design": "GL 160x320",
+   "design_eaf": "GL 140x280",
+   "supported": false,
+   "axial": 0.0352410477613867,
+   "bending": 0.519793655765286,
+   "shear": 0.380174194111647,
+   "torsion": 0.04736912256998883
+  },
+  {
+   "group": 6,
+   "design": "GL 140x280",
+   "design_eaf": "GL 120x240",
+   "supported": false,
+   "axial": 0.049167642328670845,
+   "bending": 0.6773058682287599,
+   "shear": 0.412982065748006,
+   "torsion": 0.022710645636786087
+  },
+  {
+   "group": 7,
+   "design": "GL 140x280",
+   "design_eaf": "GL 120x240",
+   "supported": false,
+   "axial": 0.04311880004829327,
+   "bending": 0.6886845357717915,
+   "shear": 0.42516150460896385,
+   "torsion": 0.0442852162050707
+  },
+  {
+   "group": 8,
+   "design": "GL 120x240",
+   "design_eaf": "GL 100x200",
+   "supported": false,
+   "axial": 0.05205839080655698,
+   "bending": 0.7364747750932092,
+   "shear": 0.31920755834012565,
+   "torsion": 0.312615074988922
+  },
+  {
+   "group": 9,
+   "design": "GL 100x200",
+   "design_eaf": "GL 100x200",
+   "supported": false,
+   "axial": 0.0779245520621966,
+   "bending": 0.8919371655047664,
+   "shear": 0.34746830923487115,
+   "torsion": 0.1315013265515283
+  },
+  {
+   "group": 10,
+   "design": "GL 100x200",
+   "design_eaf": "GL 120x240",
+   "supported": false,
+   "axial": 0.08133061804000423,
+   "bending": 0.5779002520221888,
+   "shear": 0.2970979547505349,
+   "torsion": 0.04522470954983086
+  },
+  {
+   "group": 11,
+   "design": "GL 120x240",
+   "design_eaf": "GL 100x200",
+   "supported": false,
+   "axial": 0.047408630529918075,
+   "bending": 0.7049496405924954,
+   "shear": 0.36759544172497316,
+   "torsion": 0.11284643911282476
+  },
+  {
+   "group": 12,
+   "design": "GL 100x200",
+   "design_eaf": "CHS 114.3x5.0",
+   "supported": true,
+   "axial": 0.09954202662199711,
+   "bending": 0.5649429757402612,
+   "shear": 0.2749739736878032,
+   "torsion": 0.5201422600985285
+  },
+  {
+   "group": 13,
+   "design": "GL 100x200",
+   "design_eaf": "GL 120x240",
+   "supported": false,
+   "axial": 0.053906675145567205,
+   "bending": 0.9009305495476885,
+   "shear": 0.35991697040144705,
+   "torsion": 0.07337844336961834
+  },
+  {
+   "group": 14,
+   "design": "GL 80x160",
+   "design_eaf": "CHS 88.9x4.5",
+   "supported": true,
+   "axial": 0.11094627871971843,
+   "bending": 0.5605106474953855,
+   "shear": 0.2633737290868855,
+   "torsion": 0.1089505459008215
+  },
+  {
+   "group": 15,
+   "design": "GL 200x400",
+   "design_eaf": "CHS 193.7x8.0",
+   "supported": true,
+   "axial": 0.01976726460315468,
+   "bending": 0.1062121941939057,
+   "shear": 0.10009064084905413,
+   "torsion": 0.8580719117576507
+  }
+ ],
+ "dome": [
+  {
+   "group": 1,
+   "design": "GL 120x240",
+   "design_eaf": "CHS 88.9x4.5",
+   "supported": false,
+   "axial": 0.08887152014339884,
+   "bending": 0.6996270828906964,
+   "shear": 0.23015179237403646,
+   "torsion": 0.06997884200825519
+  },
+  {
+   "group": 2,
+   "design": "GL 120x240",
+   "design_eaf": "CHS 88.9x4.5",
+   "supported": false,
+   "axial": 0.091110021649937,
+   "bending": 0.7881824040029516,
+   "shear": 0.2149035567405092,
+   "torsion": 0.05413322696637742
+  },
+  {
+   "group": 3,
+   "design": "GL 120x240",
+   "design_eaf": "CHS 88.9x4.5",
+   "supported": false,
+   "axial": 0.08456806842159628,
+   "bending": 0.7453145656602492,
+   "shear": 0.2687414867841949,
+   "torsion": 0.12430621847520927
+  },
+  {
+   "group": 4,
+   "design": "GL 120x240",
+   "design_eaf": "GL 120x240",
+   "supported": false,
+   "axial": 0.0879231151337647,
+   "bending": 0.8973649999395622,
+   "shear": 0.32355105864888056,
+   "torsion": 0.08886796486669024
+  },
+  {
+   "group": 5,
+   "design": "GL 120x240",
+   "design_eaf": "CHS 88.9x4.5",
+   "supported": false,
+   "axial": 0.08487299234829132,
+   "bending": 0.6919265939267293,
+   "shear": 0.18744498483271674,
+   "torsion": 0.040400485044126244
+  },
+  {
+   "group": 6,
+   "design": "GL 120x240",
+   "design_eaf": "CHS 88.9x4.5",
+   "supported": false,
+   "axial": 0.10167463041428472,
+   "bending": 0.7226236097142847,
+   "shear": 0.2069073910369296,
+   "torsion": 0.0890151715146925
+  },
+  {
+   "group": 7,
+   "design": "GL 120x240",
+   "design_eaf": "CHS 88.9x4.5",
+   "supported": false,
+   "axial": 0.08775331403309654,
+   "bending": 0.8130362258843553,
+   "shear": 0.18411072662379266,
+   "torsion": 0.041241779335443804
+  },
+  {
+   "group": 8,
+   "design": "GL 120x240",
+   "design_eaf": "CHS 88.9x4.5",
+   "supported": false,
+   "axial": 0.08716497930425224,
+   "bending": 0.6751510532699627,
+   "shear": 0.17861819849076108,
+   "torsion": 0.05068694383782956
+  },
+  {
+   "group": 9,
+   "design": "GL 140x280",
+   "design_eaf": "CHS 114.3x5.0",
+   "supported": false,
+   "axial": 0.06148337709233847,
+   "bending": 0.6863563848190359,
+   "shear": 0.2420781191917903,
+   "torsion": 0.1416950870001904
+  },
+  {
+   "group": 10,
+   "design": "GL 120x240",
+   "design_eaf": "CHS 88.9x4.5",
+   "supported": false,
+   "axial": 0.06538212968381964,
+   "bending": 0.649948317754581,
+   "shear": 0.20903773485989297,
+   "torsion": 0.06382147902927371
+  },
+  {
+   "group": 11,
+   "design": "GL 140x280",
+   "design_eaf": "CHS 114.3x5.0",
+   "supported": false,
+   "axial": 0.05153221042400547,
+   "bending": 0.6572882900763507,
+   "shear": 0.27460263550267233,
+   "torsion": 0.1934746584387027
+  },
+  {
+   "group": 12,
+   "design": "GL 120x240",
+   "design_eaf": "CHS 88.9x4.5",
+   "supported": false,
+   "axial": 0.060745107195369276,
+   "bending": 0.714602689512238,
+   "shear": 0.15162839694596186,
+   "torsion": 0.07876790569828784
+  },
+  {
+   "group": 13,
+   "design": "GL 140x280",
+   "design_eaf": "CHS 114.3x5.0",
+   "supported": true,
+   "axial": 0.10122626180790557,
+   "bending": 0.683167038174546,
+   "shear": 0.2123314774141242,
+   "torsion": 0.028737277031419945
+  },
+  {
+   "group": 14,
+   "design": "GL 120x240",
+   "design_eaf": "CHS 88.9x4.5",
+   "supported": true,
+   "axial": 0.08585550703999588,
+   "bending": 0.6272190206664369,
+   "shear": 0.1825539821104226,
+   "torsion": 0.038679428569133284
+  },
+  {
+   "group": 15,
+   "design": "GL 120x240",
+   "design_eaf": "GL 120x240",
+   "supported": true,
+   "axial": 0.06488067230380128,
+   "bending": 0.7849244850554312,
+   "shear": 0.1779112809002562,
+   "torsion": 0.016934506823970664
+  }
+ ]
+}

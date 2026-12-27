@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Nitipong Praphaphankul. MIT License (see LICENSE).
+# Part of QUBO-carbon-factors-reciprocal-frames: https://github.com/cnnitipong/QUBO-carbon-factors-reciprocal-frames
 """
 frame3d.py -- 3D Euler-Bernoulli frame finite element solver.
 
@@ -133,6 +135,7 @@ class Frame3D:
         self.elements = []       # list of dict: i,j,E,G,A,Iy,Iz,J,ref_vec,tag
         self.loads = {}          # node_idx -> 6-vector
         self.fixed = {}          # (node_idx, dof_local 0..5) -> prescribed value (0 for support)
+        self.rot_springs = []    # (node_idx, unit axis, stiffness): rotational restraint about an arbitrary axis
 
     def add_node(self, x, y, z):
         self.nodes.append([x, y, z])
@@ -172,6 +175,8 @@ class Frame3D:
                 for b in range(12):
                     K[dofs[a], dofs[b]] += k_global[a, b]
             elem_data.append(dict(L=L, T=T, k_local=k_local, dofs=dofs))
+        for ni, ax, ks in self.rot_springs:
+            d = [self.gdof(ni, i) for i in (3, 4, 5)]; K[np.ix_(d, d)] += ks*np.outer(ax, ax)
         self._elem_data = elem_data
         return K
 
@@ -231,6 +236,7 @@ class Frame3D:
                     f"Stiffness matrix is (near-)singular, cond={cond:.3e}. Mechanism suspected.")
 
         Uf = np.linalg.solve(Kff, Ff)
+        self._Kff = Kff; self._free = free_dofs
         U = np.zeros(n)
         U[free_dofs] = Uf
         R = K @ U - F
@@ -239,6 +245,13 @@ class Frame3D:
         self.K = K
         return U, R
 
+    def adjoint(self, dof):
+        """Influence (adjoint) vector a = K^-1 e_dof for one global dof, using the reduced stiffness matrix of the
+        last solve: a^T (dF - dK u) is the first-order change of u[dof]."""
+        a = np.zeros(self.ndof()); e = np.zeros(len(self._free))
+        if dof in self._free:
+            e[self._free.index(dof)] = 1.0; a[self._free] = np.linalg.solve(self._Kff, e)
+        return a
     def node_disp(self, node_idx):
         return self.U[node_idx * 6:(node_idx + 1) * 6]
 
